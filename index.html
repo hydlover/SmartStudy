@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Include Neo4j Driver -->
+    <script src="https://unpkg.com/neo4j-driver"></script>
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+    <!-- Animated Background Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <header class="glass-header">
+            <h1>Smart Study Planner</h1>
+            <div class="avatar"></div>
+        </header>
+
+        <main class="main-content">
+            <!-- Left Sidebar (Subjects) -->
+            <aside class="glass-panel">
+                <div class="panel-header">
+                    <h2>Subjects</h2>
+                    <button id="add-subject-btn" class="btn primary-btn btn-icon">+</button>
+                </div>
+                <!-- ID matched to app.js -->
+                <ul id="subject-list" class="item-list">
+                    <!-- Populated by JS -->
+                </ul>
+            </aside>
+
+            <!-- Center (Topics) -->
+            <section class="glass-panel center-panel">
+                <div class="panel-header">
+                    <!-- ID matched to app.js -->
+                    <h2 id="current-subject-title">Select a Subject</h2>
+                    <!-- ID and hidden class matched to app.js -->
+                    <button id="add-topic-btn" class="btn primary-btn hidden">+ Add Topic</button>
+                </div>
+                <!-- ID matched to app.js -->
+                <div id="topics-container" class="topics-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Right Sidebar (Progress & Recommendations) -->
+            <aside class="glass-panel">
+                <div class="widget">
+                    <h3>Overall Progress</h3>
+                    <div class="progress-bar-bg">
+                        <!-- ID matched to app.js -->
+                        <div id="overall-progress" class="progress-bar-fill" style="width: 0%"></div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span id="progress-percent" class="progress-text">0</span>
+                        <span class="progress-text">%</span>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h3>Recommended Next</h3>
+                    <!-- ID matched to app.js -->
+                    <div id="recommended-topic" class="recommendation-card">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Subject Modal -->
+    <div id="subject-modal" class="modal-backdrop hidden">
+        <div class="glass-modal">
+            <h3>Add New Subject</h3>
+            <label>Subject Name</label>
+            <!-- ID matched to app.js -->
+            <input type="text" id="subject-name-input" placeholder="e.g. Data Structures">
+            <div class="modal-actions">
+                <button class="btn secondary-btn close-modal" data-target="subject-modal">Cancel</button>
+                <button id="save-subject-btn" class="btn primary-btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic Modal -->
+    <div id="topic-modal" class="modal-backdrop hidden">
+        <div class="glass-modal">
+            <h3>Add New Topic</h3>
+            <label>Topic Name</label>
+            <!-- ID matched to app.js -->
+            <input type="text" id="topic-name-input" placeholder="e.g. Linked Lists">
+            
+            <label>Prerequisite (Optional)</label>
+            <!-- ID matched to app.js -->
+            <select id="prerequisite-select">
+                <option value="">No Prerequisite</option>
+                <!-- Populated by JS -->
+            </select>
+            
+            <div class="modal-actions">
+                <button class="btn secondary-btn close-modal" data-target="topic-modal">Cancel</button>
+                <!-- ID matched to app.js -->
+                <button id="save-topic-btn" class="btn primary-btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
